@@ -1,0 +1,358 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-50 font-sans text-slate-900 antialiased;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    overflow-x: hidden;
+  }
+
+ 
+
+  a {
+    @apply text-blue-600 transition-colors duration-200;
+  }
+
+  a:hover {
+    @apply text-blue-700;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply flex flex-1 flex-col;
+  }
+
+  .main-content {
+    @apply mx-auto w-full flex-1 px-4 py-10 sm:px-6 lg:px-8;
+    max-width: none;
+    width: 100vw;
+    margin: 0;
+    padding-left:0;
+    padding-right:0;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white/95 p-6 shadow-soft ring-1 ring-slate-200/70 backdrop-blur;
+  }
+
+  .card.accent {
+    @apply border-blue-200/60 bg-gradient-to-br from-blue-50/80 via-sky-50/70 to-blue-50/40;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700 shadow-sm;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700;
+  }
+
+  .icon-circle {
+    @apply flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-xl text-blue-600 shadow-sm;
+  }
+
+  .pill {
+    @apply inline-flex items-center justify-center rounded-full px-3 py-1 text-sm font-medium;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-sky-400 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/30 transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-blue-500/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-semibold text-blue-700 shadow-sm transition duration-200 hover:border-blue-300 hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .notice {
+    @apply rounded-xl border border-sky-200 bg-sky-50/80 p-4 text-sm text-blue-800;
+  }
+
+  .table {
+    @apply w-full border-separate border-spacing-0 text-left text-sm;
+  }
+
+  .table thead th {
+    @apply bg-brand-50/90 px-4 py-3 font-semibold text-brand-800 first:rounded-tl-xl last:rounded-tr-xl;
+  }
+
+  .table tbody tr {
+    @apply border-b border-slate-100/80 transition hover:bg-brand-50/40;
+  }
+
+  .table tbody td {
+    @apply px-4 py-3 text-slate-600;
+  }
+
+  .sr-only {
+    @apply absolute -m-px h-px w-px overflow-hidden whitespace-nowrap border-0 p-0;
+  }
+
+  .grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .grid-2 {
+    @apply grid grid-cols-1 gap-5 md:grid-cols-2;
+  }
+
+  .grid-3 {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-3;
+  }
+
+  .hero {
+    @apply grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16;
+    width: 100vw;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .hero-actions {
+    @apply mt-6 flex flex-wrap gap-3;
+  }
+
+  .application-form {
+    @apply space-y-8;
+  }
+
+  .form-header h1 {
+    @apply text-2xl font-semibold text-slate-900;
+  }
+
+  .form-header p {
+    @apply mt-2 text-sm text-slate-600;
+  }
+
+  .stepper {
+    @apply grid gap-3 rounded-2xl border border-slate-200/60 bg-white/80 p-4 shadow-sm sm:grid-cols-4;
+  }
+
+  .step {
+    @apply flex items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-sm text-slate-500 transition;
+  }
+
+  .step span {
+    @apply flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-xs font-semibold;
+  }
+
+  .step.active {
+    @apply border-brand-200 bg-brand-50/80 text-brand-700 shadow-sm;
+  }
+
+  .step.active span {
+    @apply border-none bg-brand-600 text-white;
+  }
+
+  .step.complete {
+    @apply bg-emerald-50/80 text-emerald-600;
+  }
+
+  .step.complete span {
+    @apply border-none bg-emerald-500 text-white;
+  }
+
+  .document-upload {
+    @apply space-y-5;
+  }
+
+  .upload-box {
+    @apply flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-brand-300 bg-brand-50/40 px-6 py-10 text-center text-sm text-slate-600 transition hover:border-brand-400 hover:bg-brand-50;
+  }
+
+  .upload-box input {
+    @apply hidden;
+  }
+
+  .digital-signature {
+    @apply flex items-center gap-3 text-sm text-slate-600;
+  }
+
+  .digital-signature input {
+    @apply h-4 w-4 accent-brand-500;
+  }
+
+  .upload-list {
+    @apply space-y-3;
+  }
+
+  .upload-item {
+    @apply flex items-center justify-between rounded-xl border border-slate-200/60 bg-white/90 px-4 py-3 text-sm text-slate-600;
+  }
+
+  .upload-item strong {
+    @apply block text-slate-900;
+  }
+
+  .upload-item small {
+    @apply text-xs text-slate-500;
+  }
+
+  .payment-options {
+    @apply flex flex-col gap-5;
+  }
+
+  .payment-options .terms {
+    @apply flex items-center gap-3 text-sm text-slate-600;
+  }
+
+  .payment-options .terms input {
+    @apply h-4 w-4 accent-brand-500;
+  }
+
+  .form-actions {
+    @apply flex items-center justify-between gap-4;
+  }
+
+  .track-page,
+  .support-page,
+  .dashboard-page,
+  .about-page,
+  .help-center,
+  .feedback-page,
+  .legal-page {
+    @apply flex flex-col gap-8;
+  }
+
+  .track-summary {
+    @apply mt-6 rounded-2xl border border-brand-200/60 bg-brand-50/60 p-6 text-sm text-slate-600;
+  }
+
+  .qr-placeholder {
+    @apply mt-4 flex h-32 w-32 items-center justify-center rounded-xl border-2 border-dashed border-brand-300 text-sm font-semibold text-brand-600;
+  }
+
+  .partner-grid {
+    @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .partner-card,
+  .help-card,
+  .faq-list details,
+  .download-list li,
+  .document-list li,
+  .feedback-list li,
+  .team-card,
+  .timeline-item {
+    @apply rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-sm;
+  }
+
+  .timeline {
+    @apply space-y-5;
+  }
+
+  .timeline-year {
+    @apply text-lg font-semibold text-brand-700;
+  }
+
+  .download-list,
+  .document-list,
+  .feedback-list,
+  .faq-list {
+    @apply space-y-3;
+  }
+
+  .rating-value {
+    @apply ml-3 font-semibold text-brand-700;
+  }
+
+  input[type='range'] {
+    accent-color: #3b82f6;
+  }
+
+  .footer {
+    @apply mt-16 border-t border-slate-200/60 bg-white/80 backdrop-blur;
+  }
+
+  .footer-inner {
+    @apply mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8;
+  }
+
+  .footer-bottom {
+    @apply mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-200/60 px-4 pb-8 pt-6 sm:px-6 md:flex-row lg:px-8;
+  }
+
+  .social-links {
+    @apply flex gap-3;
+  }
+
+  .not-found {
+    @apply mx-auto flex max-w-2xl flex-col gap-5 text-center;
+  }
+
+  .status-track {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .status-track::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    width: 2px;
+    background-image: linear-gradient(180deg, rgb(147 197 253), rgba(147, 197, 253, 0));
+  }
+
+  .status-step {
+    position: relative;
+    margin-bottom: 0.75rem;
+    border-radius: 0.875rem;
+    padding: 1rem 1.125rem 1rem 2rem;
+    background: rgba(226, 232, 240, 0.55);
+    color: rgb(71 85 105);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .status-step::before {
+    content: '';
+    position: absolute;
+    left: -0.9rem;
+    top: 1rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 9999px;
+    border: 2px solid rgb(147 197 253);
+    background: white;
+  }
+
+  .status-step.active {
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    background: white;
+    box-shadow: 0 18px 36px -30px rgba(37, 99, 235, 0.6);
+  }
+
+  .status-step.active::before {
+    border-color: rgb(37 99 235);
+    background: rgb(37 99 235);
+  }
+
+  input, textarea, select {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: #1e293b;
+    box-shadow: none;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: #3b82f6;
+  }
+}
